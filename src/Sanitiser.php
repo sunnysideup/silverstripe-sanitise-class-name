@@ -37,7 +37,7 @@ class Sanitiser
     {
         $registry = self::get_registry();
         $registry = array_flip($registry);
-        if ($registry[$className]) {
+        if (!empty($registry[$className])) {
             return $registry[$className];
         }
 
@@ -46,6 +46,6 @@ class Sanitiser
 
     protected static function get_registry(): array
     {
-        return Config::inst()->get(self::class, 'scramble_registry');
+        return (array) Config::inst()->get(self::class, 'scramble_registry');
     }
 }
